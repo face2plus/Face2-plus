@@ -1,33 +1,54 @@
 
-
-
+```html
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Face2Plus</title>
 <style>
-body{font-family:sans-serif;text-align:center;padding:20px;background:#f0f2f5}
-h1{color:#1877f2}
-button{background:#1877f2;color:white;border:none;padding:12px 20px;border-radius:8px;font-size:16px}
-#box{margin-top:20px;background:white;padding:15px;border-radius:12px}
-img{width:100%;border-radius:10px;margin-top:10px}
+body{margin:0;font-family:Arial;background:#f2f6ff;text-align:center}
+.top{background:#2563eb;color:white;padding:28px 16px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font-size:38px}
+.top p{opacity:.9;margin:8px 0 0}
+.card{background:white;margin:20px;padding:20px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.btn{display:block;background:#2563eb;color:white;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;text-decoration:none;margin:12px 0;border:none;width:100%}
+.btn2{background:#0ea5e9}
+.btn3{background:white;color:#2563eb;border:2px solid #2563eb}
+img{width:100%;border-radius:14px;margin-top:12px;display:none}
+.small{color:#666;font-size:13px}
 </style>
 </head>
 <body>
-<h1>Face2Plus</h1>
-<p>Welcome to Face2Plus</p>
-<button onclick="document.getElementById('file').click()">Upload Photo</button>
-<input type="file" id="file" accept="image/*" hidden onchange="show(event)">
-<div id="box"><p>Your photo go show here</p></div>
+<div class="top">
+<h1>Face2Plus ✨</h1>
+<p>Make your pictures fine in seconds</p>
+</div>
+
+<div class="card">
+<h2>Welcome 👋</h2>
+<p class="small">Choose wetin you want do</p>
+
+<label class="btn" for="file">📸 Upload Picture</label>
+<input id="file" type="file" accept="image/*" hidden onchange="show(event)">
+
+<button class="btn btn2" onclick="alert('Face Swap coming soon!')">🔄 Face Swap</button>
+<button class="btn btn3" onclick="alert('Beautify coming soon!')">💄 Beautify Picture</button>
+
+<img id="preview">
+<p class="small" id="msg"></p>
+</div>
+
 <script>
 function show(e){
-let r=new FileReader();
-r.onload=function(){document.getElementById('box').innerHTML='<img src="'+r.result+'"><p>Photo Uploaded!</p>'};
-r.readAsDataURL(e.target.files[0]);
+  let f=e.target.files[0];
+  let img=document.getElementById('preview');
+  img.src=URL.createObjectURL(f);
+  img.style.display='block';
+  document.getElementById('msg').innerText='Fine! Your picture don enter ✅';
 }
 </script>
 </body>
 </html>
 ```
 
+ 
